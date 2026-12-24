@@ -1,11 +1,97 @@
-@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+:root {
+    --ink: #17202b;
+    --soft: #566273;
+    --line: #cfd6de;
+    --paper: #fff;
+    --desk: #eef1f4;
+    --pen: #1b46c2;
+    --bad: #b3261e;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 1rem/1.55 'Public Sans Variable', system-ui, sans-serif; color: var(--ink); background: var(--desk); }
+.wrap { max-width: 1040px; margin-inline: auto; padding-inline: 24px; }
+a { color: var(--pen); text-underline-offset: 3px; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 1.15rem; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+.top { background: var(--paper); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: 60px; padding-block: 10px; }
+.top a.name { font-weight: 750; color: inherit; text-decoration: none; margin-right: auto; }
+.top .who { color: var(--soft); font-size: .92rem; }
+main { padding-block: clamp(28px, 6vw, 64px); }
+
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; font: inherit; font-weight: 650; border: 1.5px solid var(--pen); border-radius: 6px; background: var(--pen); color: #fff; text-decoration: none; cursor: pointer; }
+.button:hover { background: #14369a; }
+.button.quiet { background: transparent; color: var(--pen); }
+.button.quiet:hover { background: #e6ecfb; }
+.button.small { min-height: 36px; padding: 4px 12px; font-size: .92rem; }
+.button.danger { border-color: var(--bad); color: var(--bad); background: transparent; }
+.button.danger:hover { background: #fbeae9; }
+.button:disabled { opacity: .55; cursor: progress; }
+
+.paper { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 28px); }
+.note { color: var(--soft); font-size: .94rem; }
+.status { margin-bottom: 20px; padding: 10px 14px; border-radius: 6px; background: #e3f2e6; }
+.error { color: var(--bad); font-weight: 600; }
+
+/* Home */
+.intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
+.intro p { margin-top: 18px; max-width: 52ch; }
+.intro .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.example { font-size: .95rem; }
+.example .form p { margin: 0; padding-block: 5px; border-bottom: 1px dotted #9aa6b4; }
+.example .form b { font-weight: 500; color: var(--soft); }
+.example .form span { font-family: 'Courier New', monospace; font-weight: 700; }
+.example dl { position: relative; margin: -10px 0 0 28px; border-color: var(--pen); }
+
+/* Records */
+.upload { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 22px; }
+.pick { position: relative; display: flex; align-items: center; gap: 12px; flex: 1 1 280px; min-width: 0; }
+.pick input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.pick:focus-within .button { outline: 3px solid var(--pen); outline-offset: 2px; }
+.pick [data-name] { overflow-wrap: anywhere; color: var(--soft); }
+.upload [data-status] { flex-basis: 100%; min-height: 1.55em; }
+.upload + .note { border-top: 1px solid var(--line); padding-top: 14px; }
+.heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin: 44px 0 14px; }
+.records { list-style: none; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.records li + li { border-top: 1px solid var(--line); }
+.records a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.6fr); gap: 4px 20px; padding: 14px 20px; color: inherit; text-decoration: none; }
+.records a:hover { background: #f5f7fa; }
+.records strong { color: var(--pen); }
+.records span { color: var(--soft); font-size: .94rem; overflow-wrap: anywhere; }
+nav[role=navigation] { margin-top: 18px; }
+
+/* One record */
+.record { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px clamp(24px, 5vw, 56px); margin-top: 24px; }
+.record img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
+.nophoto { aspect-ratio: 3/4; display: grid; place-items: center; text-align: center; padding: 16px; border: 1px dashed #9aa6b4; border-radius: 6px; color: var(--soft); font-size: .92rem; }
+.record section { margin-top: 32px; }
+.record h1 + .note { margin-top: 6px; }
+dl.fields { margin-top: 8px; }
+dl.fields div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 2px 20px; padding-block: 8px; border-bottom: 1px solid #e4e8ed; }
+dt { color: var(--soft); }
+dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+dd.empty { font-weight: 400; color: var(--soft); }
+details { border-bottom: 1px solid #e4e8ed; }
+summary { padding-block: 10px; cursor: pointer; font-weight: 600; }
+details p { white-space: pre-line; overflow-wrap: anywhere; padding-bottom: 14px; font-size: .94rem; }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-top: 28px; }
+
+/* Sign in */
+.narrow { max-width: 420px; margin-inline: auto; }
+.narrow label { display: block; margin-top: 18px; font-weight: 600; }
+.narrow input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 12px; font: inherit; border: 1.5px solid #8592a2; border-radius: 6px; }
+.narrow .button { margin-top: 24px; }
+
+@media (max-width: 760px) {
+    .intro, .record { grid-template-columns: minmax(0, 1fr); }
+    .record .photo { max-width: 170px; }
+    .records a { grid-template-columns: minmax(0, 1fr); }
+    .example dl { margin-left: 14px; }
+}
+@media (max-width: 480px) {
+    dl.fields div { grid-template-columns: minmax(0, 1fr); }
 }

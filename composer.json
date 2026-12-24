@@ -1,29 +1,24 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "asadcus/demo-scan-word-pdf",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Reads Word, Excel, PDF and scanned biodata forms into clean records.",
     "keywords": [
         "laravel",
-        "framework"
+        "ocr",
+        "document-import"
     ],
     "license": "MIT",
     "require": {
         "php": "^8.2",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
-        "maatwebsite/excel": "^3.1",
-        "phpoffice/phpword": "^1.4",
-        "smalot/pdfparser": "^2.12",
-        "spatie/pdf-to-text": "^1.54",
-        "thiagoalessio/tesseract_ocr": "^2.13",
-        "yajra/laravel-datatables-oracle": "^12.4"
+        "phpoffice/phpspreadsheet": "^5.13",
+        "smalot/pdfparser": "^2.12"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
-        "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
-        "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "phpunit/phpunit": "^11.5.3"
@@ -58,7 +53,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"npm run dev\" --names='server,queue,vite'"
+            "@php artisan serve"
         ],
         "test": [
             "@php artisan config:clear --ansi",
